@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal portfolio and resume for [Your Name].">
+  <title>[Your Name] | Portfolio</title>
+  <style>
+    :root {
+      --green: #173d32;
+      --green-light: #245849;
+      --gold: #c9a64b;
+      --cream: #f7f5ef;
+      --ink: #202820;
+      --muted: #667168;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: min(1060px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: var(--white);
+      font-weight: 750;
+      text-decoration: none;
+      letter-spacing: .03em;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    nav a:not(.brand) {
+      color: #e9eee9;
+      text-decoration: none;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    .hero {
+      padding: 100px 0 110px;
+      background: linear-gradient(135deg, var(--green), var(--green-light));
+      color: var(--white);
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 14px 0;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: 1.05;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: #e0e8e2;
+      font-size: 1.15rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 20px;
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      background: var(--gold);
+      color: #18251e;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:hover { background: #d7b85f; }
+
+    .button-outline {
+      background: transparent;
+      color: var(--white);
+    }
+
+    main section { padding: 72px 0; }
+
+    h2 {
+      margin: 0 0 20px;
+      color: var(--green);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+    }
+
+    .about-copy {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .projects {
+      background: #eeece4;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 24px;
+      border-top: 4px solid var(--gold);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 0 8px 24px rgb(23 61 50 / 7%);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      color: var(--green);
+    }
+
+    .card p { margin: 0; color: var(--muted); }
+
+    .contact {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .contact h2 { color: var(--white); }
+
+    .contact a:not(.button) {
+      color: var(--gold);
+      font-weight: 650;
+    }
+
+    footer {
+      padding: 20px 0;
+      background: #102d25;
+      color: #dce5df;
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 18px 0; }
+      nav ul { gap: 14px; }
+      .hero { padding: 72px 0 80px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home">[Your Name]</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="eyebrow">Portfolio</div>
+        <h1>Hello, I’m [Your Name].</h1>
+        <p>[Your role or specialty] creating thoughtful work with care, curiosity, and attention to detail.</p>
+        <div class="actions">
+          <a class="button" href="resume assignment.pdf" target="_blank" rel="noopener">
+            View my resume (PDF)
+          </a>
+          <a class="button button-outline" href="jacob_pritchett1@baylor.edu">
+            Email me
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2>About me</h2>
+        <p class="about-copy">
+          [Write a short introduction about your experience, interests, and the kind of
+          opportunities you’re looking for. Keep it personal and specific.]
+        </p>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="container">
+        <h2>Selected work</h2>
+        <div class="project-grid">
+          <article class="card">
+            <h3>[Project One]</h3>
+            <p>[Briefly describe what you made, your contribution, and the result.]</p>
+          </article>
+          <article class="card">
+            <h3>[Project Two]</h3>
+            <p>[Briefly describe another project, achievement, or piece of experience.]</p>
+          </article>
+          <article class="card">
+            <h3>[Project Three]</h3>
+            <p>[Add a third example, or remove this card if you don’t need it.]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Let’s connect</h2>
+        <p>Have an opportunity or want to learn more about my work?</p>
+        <p><a href="mailto:you@example.com">you@example.com</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© [Year] [Your Name]</div>
+  </footer>
+</body>
+</html>
