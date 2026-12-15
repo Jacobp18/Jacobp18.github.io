@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="personal website" content="Personal portfolio for Your Name">
+  <title>Jacob Pritchett | Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23154734'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='36' fill='%23ffb81c'%3EY%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --green: #154734;
+      --gold: #ffb81c;
+      --cream: #f7f4ea;
+      --ink: #183028;
+      --muted: #607068;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 88% 12%, rgba(255, 184, 28, 0.16), transparent 22rem),
+        linear-gradient(135deg, var(--cream) 0%, #edf3ea 100%);
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(280px, 0.85fr) minmax(380px, 1.15fr);
+    }
+
+    .identity {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(28px, 5vw, 72px);
+      color: var(--white);
+      background: var(--green);
+      overflow: hidden;
+    }
+
+    .identity::after {
+      content: "";
+      position: absolute;
+      right: -110px;
+      bottom: -130px;
+      width: 300px;
+      height: 300px;
+      border: 1px solid rgba(255, 184, 28, 0.5);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 44px rgba(255, 184, 28, 0.06),
+        0 0 0 88px rgba(255, 184, 28, 0.04);
+    }
+
+    .brand {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      letter-spacing: 0;
+    }
+
+    .identity-copy {
+      position: relative;
+      z-index: 1;
+      margin: auto 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 8ch;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.5rem, 7vw, 7.25rem);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+    }
+
+    .availability {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.9rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 5px rgba(255, 184, 28, 0.12);
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      padding: clamp(36px, 7vw, 100px);
+    }
+
+    .profile-inner {
+      max-width: 640px;
+    }
+
+    .role {
+      margin: 0 0 24px;
+      color: var(--green);
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      font-weight: 750;
+    }
+
+    .summary {
+      max-width: 35rem;
+      margin: 0 0 44px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+      line-height: 1.75;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 20px;
+      border: 1px solid var(--green);
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .button-primary {
+      color: var(--white);
+      background: var(--green);
+    }
+
+    .button-secondary {
+      color: var(--green);
+      background: transparent;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(21, 71, 52, 0.14);
+    }
+
+    .button-primary:hover {
+      background: #0e3928;
+    }
+
+    .button-secondary:hover {
+      background: rgba(21, 71, 52, 0.06);
+    }
+
+    .button svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .identity {
+        min-height: 58vh;
+      }
+
+      .identity-copy {
+        margin: 70px 0;
+      }
+
+      h1 {
+        font-size: clamp(3.25rem, 18vw, 5.5rem);
+      }
+
+      .profile {
+        min-height: 42vh;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="identity" aria-label="Introduction">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">Y</span>
+        <span>Portfolio</span>
+      </div>
+
+      <div class="identity-copy">
+        <p class="eyebrow">Hello, I'm</p>
+        <h1>Your Name</h1>
+      </div>
+
+      <p class="availability">
+        <span class="status-dot" aria-hidden="true"></span>
+        Baylor University
+      </p>
+    </section>
+
+    <section class="profile" aria-label="About me">
+      <div class="profile-inner">
+        <p class="role">Student • Professional • Problem Solver</p>
+        <p class="summary">
+          I bring curiosity, thoughtful work, and a commitment to excellence to every project.
+          Explore my experience and connect with me to start a conversation.
+        </p>
+
+        <div class="actions">
+          <a class="button button-primary" href="resume assignment.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm1 7V3.5L18.5 9H15ZM8 13h8v1.5H8V13Zm0 3h8v1.5H8V16Zm0-6h4v1.5H8V10Z"/>
+            </svg>
+            View Resume
+          </a>
+
+          <a class="button button-secondary" href="Jacob_pritchett1@baylor.edu">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/>
+            </svg>
+            Email Me
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
